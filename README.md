@@ -1,0 +1,133 @@
+# changelog-gen
+
+Zero-config changelog generator from git commits. Understands conventional commits. Zero dependencies.
+
+One command generates a clean, grouped, markdown changelog — either to stdout or written directly into `CHANGELOG.md`.
+
+---
+
+## Why?
+
+- `conventional-changelog` requires a config file and plugin ecosystem
+- `standard-version` was deprecated
+- `release-it` is a full release automation suite — heavy
+- AI-based tools need API keys
+
+`changelog-gen` does one thing: reads your git log and produces a formatted markdown changelog. No config, no plugins, no API keys, works on Windows.
+
+---
+
+## Install
+
+```bash
+npm install -g changelog-gen
+```
+
+Or without installing:
+
+```bash
+npx changelog-gen
+```
+
+---
+
+## Usage
+
+```bash
+# Generate changelog since last git tag → print to stdout
+changelog-gen
+
+# Write directly to CHANGELOG.md
+changelog-gen --write
+
+# Since a specific tag
+changelog-gen --from v1.0.0
+
+# Label the release
+changelog-gen --version-name 2.1.0 --write
+
+# Between two tags
+changelog-gen --from v1.0.0 --to v2.0.0
+
+# See all tags
+changelog-gen --list-tags
+```
+
+---
+
+## Example Output
+
+```markdown
+## [2.1.0] — 2026-05-27
+
+### 🚀 Features
+
+- **auth:** add refresh token support (`a3f7c2d`)
+- add dark mode toggle (`8e4b1f9`)
+
+### 🐛 Bug Fixes
+
+- **payments:** handle expired card gracefully (`b6c31d5`)
+- fix race condition in session store (`1e7f2a8`)
+
+### 🔧 Chores
+
+- upgrade dependencies to latest (`4a5b0d1`)
+
+### 📦 Other
+
+- update staging config (`c2e3f4a`)
+```
+
+---
+
+## Commit Format
+
+Works best with [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+feat(scope): description
+fix: description
+feat!: breaking change description
+```
+
+Non-conventional commits are grouped under "Other" — they're not lost.
+
+### Supported Types
+
+| Type | Section |
+|---|---|
+| `feat` | 🚀 Features |
+| `fix` | 🐛 Bug Fixes |
+| `perf` | ⚡ Performance |
+| `refactor` | ♻️ Refactors |
+| `docs` | 📚 Documentation |
+| `test` | 🧪 Tests |
+| `chore` | 🔧 Chores |
+| `build` | 🏗️ Build |
+| `ci` | 👷 CI |
+| `style` | 💄 Style |
+| `revert` | ⏪ Reverts |
+
+### Breaking Changes
+
+Commits with `!` after the type or `BREAKING CHANGE:` in the body are collected into a dedicated **⚠️ BREAKING CHANGES** section at the top.
+
+---
+
+## CI Integration
+
+```yaml
+# .github/workflows/release.yml
+- name: Generate changelog
+  run: |
+    npx changelog-gen --version-name ${{ github.ref_name }} --write
+    git add CHANGELOG.md
+    git commit -m "chore: update CHANGELOG for ${{ github.ref_name }}"
+```
+
+---
+
+## License
+
+MIT

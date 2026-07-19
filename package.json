@@ -1,0 +1,26 @@
+{
+  "name": "changelog-gen",
+  "version": "1.0.0",
+  "description": "Zero-config changelog generator from git commits — supports conventional commits, zero dependencies, CI-ready",
+  "bin": {
+    "changelog-gen": "./bin/changelog-gen.js"
+  },
+  "keywords": [
+    "changelog",
+    "git",
+    "conventional-commits",
+    "cli",
+    "developer-tools",
+    "release",
+    "semver"
+  ],
+  "author": "Rushabh Shah",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rushabh5000/changelog-gen"
+  }
+}
