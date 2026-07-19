@@ -1,9 +1,9 @@
 {
-  "name": "changelog-gen",
+  "name": "@lowdep/changelog-gen",
   "version": "1.0.0",
   "description": "Zero-config changelog generator from git commits — supports conventional commits, zero dependencies, CI-ready",
   "bin": {
-    "changelog-gen": "./bin/changelog-gen.js"
+    "changelog-gen": "bin/changelog-gen.js"
   },
   "keywords": [
     "changelog",
@@ -27,8 +27,18 @@
   "engines": {
     "node": ">=14"
   },
+  "files": [
+    "bin/"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Rushabh5000/changelog-gen"
+    "url": "git+https://github.com/Rushabh5000/changelog-gen.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rushabh5000/changelog-gen/issues"
+  },
+  "homepage": "https://github.com/Rushabh5000/changelog-gen#readme",
+  "publishConfig": {
+    "access": "public"
   }
 }
