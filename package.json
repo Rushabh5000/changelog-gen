@@ -12,7 +12,15 @@
     "cli",
     "developer-tools",
     "release",
-    "semver"
+    "semver",
+    "conventional commits",
+    "release notes",
+    "changelog generator",
+    "keep a changelog",
+    "auto changelog",
+    "semantic release",
+    "git changelog",
+    "zero dependencies"
   ],
   "author": "Rushabh Shah",
   "license": "MIT",

@@ -1,5 +1,8 @@
 # changelog-gen
 
+![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) ![Node](https://img.shields.io/badge/node-%3E%3D14-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+
+
 Zero-config changelog generator from git commits. Understands conventional commits. Zero dependencies.
 
 One command generates a clean, grouped, markdown changelog — either to stdout or written directly into `CHANGELOG.md`.
@@ -131,3 +134,19 @@ Commits with `!` after the type or `BREAKING CHANGE:` in the body are collected 
 ## License
 
 MIT
+
+---
+
+## Keywords
+
+`changelog` · `conventional commits` · `release notes` · `changelog generator` · `keep a changelog` · `auto changelog` · `semantic release` · `git changelog` · `zero dependencies` · `cli`
+
+---
+
+<div align="center">
+
+**Built to solve, shared to help — Rushabh Shah 🛠️✨**
+
+<sub>One of 40+ zero-dependency developer CLI tools — no <code>node_modules</code>, ever.</sub>
+
+</div>
