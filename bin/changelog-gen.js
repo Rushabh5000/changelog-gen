@@ -51,11 +51,12 @@ function getAllTags(repoDir) {
 
 function getCommits(repoDir, from, to = 'HEAD') {
   const range = from ? `${from}..${to}` : to;
-  const raw   = git(repoDir, `log ${range} --no-merges --format="%H|||%s|||%b|||%an|||%ad" --date=short`);
+  // Use ASCII record-separator (\x1e) between commits so multiline bodies don't corrupt parsing
+  const raw   = git(repoDir, `log ${range} --no-merges --format="%x1e%H|||%s|||%an|||%ad" --date=short`);
   if (!raw) return [];
-  return raw.split('\n').filter(Boolean).map(line => {
-    const [hash, subject, body, author, date] = line.split('|||');
-    return { hash: (hash || '').slice(0, 7), subject: subject || '', body: body || '', author: author || '', date: date || '' };
+  return raw.split('\x1e').filter(Boolean).map(line => {
+    const [hash, subject, author, date] = line.trim().split('|||');
+    return { hash: (hash || '').slice(0, 7), subject: subject || '', author: author || '', date: date || '' };
   });
 }
 
@@ -85,7 +86,7 @@ function renderMarkdown(version, date, commits, repoUrl) {
     const parsed = parseCommit(commit.subject);
     const type   = TYPE_MAP[parsed.type] ? parsed.type : 'other';
 
-    if (parsed.breaking || commit.body.includes('BREAKING CHANGE')) {
+    if (parsed.breaking) {
       breaking.push({ ...parsed, hash: commit.hash, author: commit.author });
     }
 
