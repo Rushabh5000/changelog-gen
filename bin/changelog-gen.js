@@ -5,7 +5,7 @@ const { execSync } = require('child_process');
 const path   = require('path');
 const fs     = require('fs');
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 
 // ─── Conventional commit types → section labels ───────────────────────────────
 const TYPE_MAP = {

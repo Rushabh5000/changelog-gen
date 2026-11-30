@@ -1,7 +1,7 @@
 {
   "name": "@lowdep/changelog-gen",
-  "version": "1.0.1",
-  "description": "Zero-config changelog generator from git commits — supports conventional commits, zero dependencies, CI-ready",
+  "version": "1.0.2",
+  "description": "Zero-config changelog generator from git commits â€” supports conventional commits, zero dependencies, CI-ready",
   "bin": {
     "changelog-gen": "bin/changelog-gen.js"
   },
